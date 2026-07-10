@@ -1,0 +1,150 @@
+{% load widget_tweaks %}
+
+<style>
+
+form{
+    margin:60px auto;
+    max-width:950px;
+    background:#ffffff;
+    padding:45px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,.12);
+}
+
+.form-title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.form-title h2{
+    color:#0d47a1;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.form-title p{
+    color:#6c757d;
+}
+
+.form-group{
+    margin-bottom:25px;
+}
+
+.form-group label{
+    font-weight:600;
+    color:#0d47a1;
+    margin-bottom:8px;
+}
+
+.form-control{
+    border-radius:12px;
+    padding:12px 15px;
+    border:1px solid #d6dce5;
+    transition:.3s;
+    box-shadow:none;
+}
+
+.form-control:focus{
+    border-color:#1976d2;
+    box-shadow:0 0 10px rgba(25,118,210,.15);
+}
+
+.custom-upload{
+    padding:20px;
+    border:2px dashed #1976d2;
+    border-radius:12px;
+    background:#f8fbff;
+}
+
+.btn-register{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(90deg,#1565c0,#1e88e5);
+    color:white;
+    font-size:17px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-register:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 20px rgba(21,101,192,.25);
+}
+
+</style>
+
+<div class="form-title">
+
+    <h2>Create Customer Account</h2>
+
+    <p>
+        Complete the form below to register and access your insurance dashboard.
+    </p>
+
+</div>
+
+<div class="form-row">
+
+    <div class="form-group col-md-6">
+
+        <label>First Name</label>
+
+        {% render_field userForm.first_name|attr:'required:true' class="form-control" placeholder="Enter your first name" %}
+
+    </div>
+
+    <div class="form-group col-md-6">
+
+        <label>Last Name</label>
+
+        {% render_field userForm.last_name|attr:'required:true' class="form-control" placeholder="Enter your last name" %}
+
+    </div>
+
+</div>
+
+<div class="form-row">
+
+    <div class="form-group col-md-6">
+
+        <label>Mobile Number</label>
+
+        {% render_field customerForm.mobile|attr:'required:true' class="form-control" placeholder="e.g. 0712345678" %}
+
+    </div>
+
+    <div class="form-group col-md-6">
+
+        <label>Residential Address</label>
+
+        {% render_field customerForm.address|attr:'required:true' class="form-control" placeholder="Enter your address" %}
+
+    </div>
+
+</div>
+
+<div class="form-row">
+
+    <div class="form-group col-md-12">
+
+        <label>Profile Picture</label>
+
+        <div class="custom-upload">
+
+            {% render_field customerForm.profile_pic|attr:'required:true' class="form-control" %}
+
+        </div>
+
+    </div>
+
+</div>
+
+<button type="submit" class="btn-register">
+
+    Create Account
+
+</button>
+
+{% include "insurance/footer.html" %}

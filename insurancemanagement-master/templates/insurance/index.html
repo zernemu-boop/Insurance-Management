@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Insurance Management System</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
+            background:#f4f7fb;
+            color:#333;
+        }
+
+        /* HERO SECTION */
+
+        .hero{
+
+            background:
+                linear-gradient(rgba(8,35,73,.72),
+                rgba(8,35,73,.72)),
+                url('{% static "image/homepage.jpg" %}');
+
+            background-size:cover;
+            background-position:center;
+            background-repeat:no-repeat;
+
+            min-height:90vh;
+
+            display:flex;
+            align-items:center;
+            justify-content:center;
+
+            text-align:center;
+
+            color:white;
+
+        }
+
+        .hero-content{
+
+            max-width:750px;
+            padding:20px;
+
+        }
+
+        .hero h1{
+
+            font-size:3.5rem;
+            font-weight:700;
+            margin-bottom:20px;
+
+        }
+
+        .hero p{
+
+            font-size:1.2rem;
+            line-height:1.8;
+            margin-bottom:35px;
+
+        }
+
+        .hero-buttons a{
+
+            display:inline-block;
+            text-decoration:none;
+            margin:10px;
+            padding:14px 35px;
+            border-radius:50px;
+            font-weight:600;
+            transition:.3s;
+
+        }
+
+        .btn-primary{
+
+            background:#00A3FF;
+            color:white;
+
+        }
+
+        .btn-primary:hover{
+
+            background:#0085d1;
+
+        }
+
+        .btn-secondary{
+
+            border:2px solid white;
+            color:white;
+
+        }
+
+        .btn-secondary:hover{
+
+            background:white;
+            color:#0d47a1;
+
+        }
+
+        /* FEATURES */
+
+        .features{
+
+            padding:80px 10%;
+
+        }
+
+        .section-title{
+
+            text-align:center;
+            font-size:2.2rem;
+            color:#0d47a1;
+            margin-bottom:50px;
+
+        }
+
+        .feature-grid{
+
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:30px;
+
+        }
+
+        .feature-card{
+
+            background:white;
+            padding:35px;
+            border-radius:20px;
+            box-shadow:0 10px 30px rgba(0,0,0,.08);
+            transition:.3s;
+
+        }
+
+        .feature-card:hover{
+
+            transform:translateY(-8px);
+
+        }
+
+        .feature-card h3{
+
+            color:#0d47a1;
+            margin-bottom:15px;
+
+        }
+
+        .feature-card p{
+
+            color:#666;
+            line-height:1.7;
+
+        }
+
+        /* STATISTICS */
+
+        .stats{
+
+            background:#0d47a1;
+            color:white;
+            padding:70px 10%;
+
+        }
+
+        .stats-grid{
+
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+            gap:30px;
+            text-align:center;
+
+        }
+
+        .stats h2{
+
+            font-size:2.8rem;
+
+        }
+
+        .stats p{
+
+            margin-top:10px;
+
+        }
+
+        /* QUOTE */
+
+        .quote{
+
+            background:white;
+            padding:70px 15%;
+            text-align:center;
+
+        }
+
+        .quote p{
+
+            font-size:1.4rem;
+            font-style:italic;
+            color:#555;
+            line-height:1.8;
+
+        }
+
+        .quote h4{
+
+            margin-top:20px;
+            color:#0d47a1;
+
+        }
+
+        @media(max-width:768px){
+
+            .hero h1{
+
+                font-size:2.3rem;
+
+            }
+
+            .hero p{
+
+                font-size:1rem;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+{% include "insurance/navbar.html" %}
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Protect What Matters Most</h1>
+
+        <p>
+            Secure your future with trusted insurance solutions designed
+            for individuals, families, and businesses. We provide reliable
+            coverage, exceptional customer service, and peace of mind when
+            you need it most.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#" class="btn-primary">
+                Get Started
+            </a>
+
+            <a href="#" class="btn-secondary">
+                Learn More
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="features">
+
+    <h2 class="section-title">
+        Why Choose Us?
+    </h2>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+
+            <h3>🛡 Trusted Protection</h3>
+
+            <p>
+                Comprehensive insurance plans that safeguard your life,
+                health, property, and financial future.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <h3>⚡ Fast Claim Processing</h3>
+
+            <p>
+                Submit and track your insurance claims quickly with
+                transparent and efficient processing.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <h3>🤝 Dedicated Support</h3>
+
+            <p>
+                Our experienced support team is available to assist you
+                whenever you need professional guidance.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="stats">
+
+    <div class="stats-grid">
+
+        <div>
+
+            <h2>10K+</h2>
+
+            <p>Happy Clients</p>
+
+        </div>
+
+        <div>
+
+            <h2>98%</h2>
+
+            <p>Claims Approved</p>
+
+        </div>
+
+        <div>
+
+            <h2>24/7</h2>
+
+            <p>Customer Support</p>
+
+        </div>
+
+        <div>
+
+            <h2>15+</h2>
+
+            <p>Years of Trust</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="quote">
+
+    <p>
+
+        “Whole life does two things for you:
+        Protects your family and allows you to save for your future.”
+
+    </p>
+
+    <h4>
+        — Dinara
+    </h4>
+
+</section>
+
+{% include "insurance/footer.html" %}
+
+</body>
+</html>

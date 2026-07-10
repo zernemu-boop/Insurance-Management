@@ -1,0 +1,262 @@
+{% load static %}
+
+{% include "insurance/navbar.html" %}
+
+<style>
+
+body{
+    background:linear-gradient(135deg,#eef5ff,#dceeff);
+    font-family:"Segoe UI",sans-serif;
+}
+
+.contact-section{
+    min-height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:60px 20px;
+}
+
+.contact-card{
+
+    width:100%;
+    max-width:900px;
+
+    background:rgba(255,255,255,.95);
+
+    border-radius:25px;
+
+    padding:50px;
+
+    backdrop-filter:blur(12px);
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,.15);
+
+}
+
+.contact-title{
+
+    text-align:center;
+    margin-bottom:40px;
+
+}
+
+.contact-title h2{
+
+    color:#0d47a1;
+    font-weight:700;
+    margin-bottom:12px;
+
+}
+
+.contact-title p{
+
+    color:#666;
+    font-size:17px;
+
+}
+
+form p{
+
+    margin-bottom:22px;
+
+}
+
+form label{
+
+    font-weight:600;
+    color:#0d47a1;
+    margin-bottom:8px;
+    display:block;
+
+}
+
+/* EVERY INPUT */
+
+form input,
+form textarea,
+form select{
+
+    width:100%;
+
+    padding:15px 18px;
+
+    border:2px solid #dbe7f4;
+
+    border-radius:14px;
+
+    font-size:16px;
+
+    background:#fafcff;
+
+    transition:all .35s ease;
+
+}
+
+/* HOVER EFFECT */
+
+form input:hover,
+form textarea:hover,
+form select:hover{
+
+    transform:translateY(-3px);
+
+    border-color:#42a5f5;
+
+    box-shadow:0 12px 25px rgba(66,165,245,.25);
+
+}
+
+/* CLICK EFFECT */
+
+form input:focus,
+form textarea:focus,
+form select:focus{
+
+    outline:none;
+
+    transform:translateY(-3px);
+
+    background:white;
+
+    border-color:#1565c0;
+
+    box-shadow:
+        0 0 0 5px rgba(21,101,192,.12),
+        0 15px 35px rgba(21,101,192,.22);
+
+}
+
+/* Submit Button */
+
+.submit-btn{
+
+    width:100%;
+
+    margin-top:15px;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:linear-gradient(135deg,#1565c0,#42a5f5);
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+}
+
+.submit-btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 18px 35px rgba(21,101,192,.35);
+
+}
+
+/* Small cards */
+
+.top-info{
+
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    margin-bottom:35px;
+    flex-wrap:wrap;
+
+}
+
+.info-card{
+
+    flex:1;
+
+    min-width:180px;
+
+    background:#f8fbff;
+
+    padding:20px;
+
+    border-radius:16px;
+
+    text-align:center;
+
+    transition:.3s;
+
+}
+
+.info-card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 15px 30px rgba(0,0,0,.12);
+
+}
+
+.info-card h5{
+
+    color:#1565c0;
+
+}
+
+</style>
+
+<section class="contact-section">
+
+<div class="contact-card">
+
+<div class="contact-title">
+
+<h2>Contact Customer Support</h2>
+
+<p>
+Need assistance? Fill in the form below and our insurance specialists will contact you shortly.
+</p>
+
+</div>
+
+<div class="top-info">
+
+<div class="info-card">
+<h5>📞 Phone</h5>
+<p>+254 700 000 000</p>
+</div>
+
+<div class="info-card">
+<h5>📧 Email</h5>
+<p>support@insurance.com</p>
+</div>
+
+<div class="info-card">
+<h5>🕒 Working Hours</h5>
+<p>Mon - Fri | 8AM - 5PM</p>
+</div>
+
+</div>
+
+<form method="POST" autocomplete="off">
+
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<button class="submit-btn" type="submit">
+Send Message
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+{% include "insurance/footer.html" %}
